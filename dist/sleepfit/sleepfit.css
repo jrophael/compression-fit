@@ -59,3 +59,27 @@ footer{color:var(--muted);font-size:14px}a{color:var(--accent)}
 
 .comparePhoto{width:100%;height:auto;border-radius:12px}figure{margin:12px 0}figcaption{font-size:14px;color:var(--muted)}input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}.hero h1{font-size:clamp(30px,4.3vw,48px)}
 
+
+
+/* Mobile fitting usability: preserve existing measurement and capture logic. */
+.file:focus-within span{outline:3px solid #f4a84b;outline-offset:3px}
+button,.file span,select,input[type=number],input[type=text]{min-height:44px}
+input[type=range]{min-height:44px}
+.checklist label{min-height:44px;align-items:center}
+.checklist input{width:20px;height:20px;margin-top:0}
+.grid>*{min-width:0}
+@media(max-width:720px){
+  header{gap:10px;flex-wrap:wrap}
+  .hero{gap:12px;padding:20px}
+  .hero h1{font-size:clamp(30px,8vw,40px);letter-spacing:-1.2px}
+  .hero .actions{display:grid;grid-template-columns:1fr}
+  .hero svg{max-height:130px}
+  .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  .steps span{white-space:normal;text-align:center}
+  .card{padding:16px}
+  .actions button{flex:1 1 140px}
+  .file span{display:block;text-align:center}
+  input[type=text],input[type=number],select{font-size:16px}
+}
+@media(max-width:360px){.metrics{grid-template-columns:1fr}.actions button{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}}
